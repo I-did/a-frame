@@ -6,5 +6,8 @@
   "useTabs": false,
   "bracketSpacing": true,
   "arrowParens": "always",
-  "endOfLine": "lf"
+  "endOfLine": "lf",
+  "printWidth": 1000,
+  "singleAttributePerLine": false,
+  "htmlWhitespaceSensitivity": "ignore"
 }

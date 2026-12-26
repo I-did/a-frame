@@ -1,0 +1,71 @@
+html:has(.modal:not([hidden])) {
+  overflow: hidden;
+}
+
+.modal {
+  --opacity: 1;
+  --visibility: visible;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background-color: color-mix(in srgb, var(--color-bg) 50%, transparent);
+  backdrop-filter: blur(4px);
+  opacity: var(--opacity, 0);
+  visibility: var(--visibility, hidden);
+  transition: opacity var(--transition), visibility var(--transition);
+  transition-delay: 0s;
+
+  &[hidden] {
+    --opacity: 0;
+    --visibility: hidden;
+    transition-delay: .3s;
+    .modal-content {
+      transition-delay: 0s;
+    }
+  }
+}
+
+.modal-content {
+  width: 100%;
+  height: 500px;
+  max-height: 100vh;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: 0 4px 4px rgb(0 0 0 / 25%);
+  position: relative;
+  opacity: var(--opacity, 0);
+  visibility: var(--visibility, hidden);
+  transition: inherit;
+  transition-delay: .3s;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0 var(--radius-md) 0 var(--radius-md);
+  background: var(--color-surface);
+  transition: background-color var(--transition);
+
+  .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  @include hover {
+    &:hover {
+      background: var(--color-border);
+    }
+  }
+}

@@ -1,0 +1,56 @@
+.accordion {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  transition: background-color var(--transition);
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.625rem;
+    padding: 1rem var(--card-padding);
+    gap: 1rem;
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid transparent;
+    }
+  }
+
+  @include hover {
+    &:has(summary:hover) {
+      background: var(--color-border);
+    }
+  }
+
+  &:has(summary:active),
+  &:has(summary:focus-visible) {
+    background: var(--color-surface);
+  }
+
+  &:has(summary:focus-visible) {
+    border-color: var(--color-faq-focus);
+  }
+
+  .icon {
+    width: 1.2rem;
+    height: 1.2rem;
+    color: var(--color-accent);
+    transition: transform var(--transition);
+  }
+
+  &[open] .icon {
+    transform: rotate(180deg);
+  }
+
+  p {
+    padding: 0 var(--card-padding) var(--card-padding);
+  }
+}

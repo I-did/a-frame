@@ -1,0 +1,23 @@
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+@mixin mobileWidth {
+  @media (max-width: 36rem) {
+    @content;
+  }
+}
+
+@mixin tabletWidth {
+  @media (max-width: 48rem) {
+    @content;
+  }
+}
+
+@mixin laptopWidth {
+  @media (max-width: 64rem) {
+    @content;
+  }
+}

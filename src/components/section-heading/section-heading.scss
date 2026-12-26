@@ -1,0 +1,19 @@
+.section-heading {
+  display: flex;
+  flex-flow: column;
+  gap: 12px;
+
+  &__title {
+    font: var(--text-h2);
+    text-wrap: balance;
+  }
+
+  &__descr {
+    font: var(--text-lead);
+    color: var(--color-muted);
+
+    &:empty {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,32 @@
+<section class="map section" id="map" aria-label="Карта территории">
+  <div class="map__top">
+    <load src="src/components/section-heading/section-heading.html" title="Хороши в любой сезон" titleId="map-title" descr="Хруст снега, морозный воздух и тепло дома, в который всегда хочется возвращаться" />
+    <load src="src/components/season-switcher/season-switcher.html" />
+  </div>
+  <div class="map__wrapper">
+    <img class="map__image" src="/images/winter/map.webp" width="1672" height="941" loading="lazy" alt="Пять домов вокруг площадки с качелями и костровой чашей" />
+    <!-- Координаты домов заданы в пикселях исходной панорамы. -->
+    <svg class="map__houses" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Выбор дома">
+      <g class="map__house" data-house="3" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="house-modal">
+        <title>Дом Nord</title>
+        <polygon points="180,250 268,96 394,60 522,310 216,321" />
+      </g>
+      <g class="map__house" data-house="4" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="house-modal">
+        <title>Дом Skog</title>
+        <polygon points="648,277 728,98 853,73 944,289 758,295" />
+      </g>
+      <g class="map__house" data-house="5" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="house-modal">
+        <title>Дом Lykke</title>
+        <polygon points="1204,313 1316,76 1447,109 1536,291 1481,346 1260,336" />
+      </g>
+      <g class="map__house" data-house="1" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="house-modal">
+        <title>Дом Hygge</title>
+        <polygon points="244,523 305,423 305,365 481,346 680,665 680,705 266,724" />
+      </g>
+      <g class="map__house" data-house="2" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="house-modal">
+        <title>Дом Ro</title>
+        <polygon points="1068,550 1206,315 1243,326 1400,596 1072,604" />
+      </g>
+    </svg>
+  </div>
+</section>

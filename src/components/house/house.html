@@ -1,0 +1,10 @@
+<article class="house" id="house-{=$number}" data-descr="{=$descr}">
+  <img class="house__image" data-house="{=$number}" src="/images/winter/house-{=$number}.webp" width="404" height="228" loading="lazy" alt="Дом {=$title}" />
+  <div class="house__content">
+    <h3 class="house__title">
+      <button class="house__open" type="button" aria-haspopup="dialog" aria-controls="house-modal">{=$title}</button>
+    </h3>
+    <p class="house__guests">до {=$guests} гостей</p>
+    <p class="house__price">от {=$price} ₽ / ночь</p>
+  </div>
+</article>

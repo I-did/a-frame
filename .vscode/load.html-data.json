@@ -1,0 +1,80 @@
+{
+  "version": 1.1,
+  "tags": [
+    {
+      "name": "load",
+      "description": "HTML-вставка Vite. Укажите src, параметры шаблона и закройте тег через />. Для готовой вставки используйте сниппеты load-…",
+      "attributes": [
+        {
+          "name": "src",
+          "description": "Путь к HTML-шаблону от корня проекта.",
+          "values": [
+            { "name": "src/components/button/button.html", "description": "Кнопка. Параметры type, variant, label." },
+            { "name": "src/components/button/link.html", "description": "Ссылка-кнопка. Параметры href, variant, label." },
+            { "name": "src/components/logo/logo.html", "description": "Логотип A-Frame. Параметр className." },
+            { "name": "src/components/social-link/social-link.html", "description": "Ссылка на соцсеть. Параметры href, icon, label." },
+            { "name": "src/components/action-link/action-link.html", "description": "Контактная ссылка с копированием. Параметры className, href, text." },
+            { "name": "src/components/accordion/accordion.html", "description": "FAQ. Параметры question, answer." },
+            { "name": "src/components/section-heading/section-heading.html", "description": "Заголовок секции. Параметры title, descr." },
+            { "name": "src/components/feature/feature.html", "description": "Преимущество. Параметры icon, title, descr." },
+            { "name": "src/components/house/house.html", "description": "Карточка дома. Параметры number, title, guests, price, descr." },
+            { "name": "src/components/house-modal/house-modal.html", "description": "Общее модальное окно для всех домов." },
+            { "name": "src/components/amenity-card/amenity-card.html", "description": "Карточка удобства. Параметры icon, title, description." },
+            { "name": "src/components/form-field/name.html", "description": "Имя" },
+            { "name": "src/components/form-field/phone.html", "description": "Телефон" },
+            { "name": "src/components/form-field/comment.html", "description": "Комментарий" },
+            { "name": "src/components/form-field/consent.html", "description": "Согласие на обработку персональных данных" },
+            { "name": "src/components/season-switcher/season-switcher.html", "description": "Переключатель сезонов" },
+            { "name": "src/sections/header/header.html" },
+            { "name": "src/sections/hero/hero.html" },
+            { "name": "src/sections/features/features.html" },
+            { "name": "src/sections/houses/houses.html" },
+            { "name": "src/sections/map/map.html", "description": "Карта территории с переключателем сезонов." },
+            { "name": "src/sections/amenities/amenities.html" },
+            { "name": "src/sections/faq/faq.html" },
+            { "name": "src/sections/callback/callback.html", "description": "Форма обратной связи." },
+            { "name": "src/sections/contacts/contacts.html" },
+            { "name": "src/sections/footer/footer.html" }
+          ]
+        },
+        {
+          "name": "type",
+          "description": "button.html — поведение кнопки.",
+          "values": [{ "name": "button" }, { "name": "submit" }, { "name": "reset" }]
+        },
+        {
+          "name": "variant",
+          "description": "button.html и link.html — оформление кнопки.",
+          "values": [{ "name": "primary" }, { "name": "outline" }]
+        },
+        { "name": "label", "description": "Текст кнопки или ссылки. Для social-link.html задаёт доступное название соцсети." },
+        { "name": "href", "description": "Адрес ссылки, телефон с tel: или якорь секции." },
+        { "name": "className", "description": "Дополнительный класс для logo.html и action-link.html." },
+        { "name": "text", "description": "action-link.html — отображаемый и копируемый текст." },
+        { "name": "question", "description": "accordion.html — вопрос." },
+        { "name": "answer", "description": "accordion.html — текст ответа." },
+        {
+          "name": "icon",
+          "description": "Имя иконки без расширения для feature.html и social-link.html.",
+          "values": [{ "name": "cinema" }, { "name": "bbq" }, { "name": "hot-tub" }, { "name": "telegram" }, { "name": "vkontakte" }]
+        },
+        {
+          "name": "number",
+          "description": "house.html — номер файла house-N.webp для всех сезонов.",
+          "values": [
+            { "name": "1", "description": "Hygge" },
+            { "name": "2", "description": "Ro" },
+            { "name": "3", "description": "Nord" },
+            { "name": "4", "description": "Skog" },
+            { "name": "5", "description": "Lykke" }
+          ]
+        },
+        { "name": "guests", "description": "house.html — максимальное число гостей." },
+        { "name": "price", "description": "house.html — цена за ночь в рублях без знака валюты." },
+        { "name": "title", "description": "section-heading.html, feature.html, house.html и amenity-card.html — заголовок." },
+        { "name": "descr", "description": "Описание для section-heading.html и feature.html. В house.html сохраняется в data-descr для модального окна." },
+        { "name": "description", "description": "amenity-card.html — описание." }
+      ]
+    }
+  ]
+}

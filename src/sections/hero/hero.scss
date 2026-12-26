@@ -1,0 +1,37 @@
+.hero {
+  display: flex;
+  align-items: center;
+  height: clamp(
+    667px,
+    calc(100svh - var(--header-height)),
+    1080px
+  );
+  background: center / cover var(--hero-image);
+
+  &__content {
+    display: flex;
+    flex-flow: column;
+    gap: clamp(
+      12px,
+      calc(1.75 * 0.7vw),
+      24px
+    );
+  }
+
+  &__title {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    width: fit-content;
+    gap: 12px;
+
+    .button {
+      flex: auto;
+    }
+  }
+}

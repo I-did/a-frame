@@ -1,0 +1,76 @@
+.seasons {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  width: clamp(200px, 1.75 * 21vw, 435px);
+  min-width: 0;
+  margin: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-muted);
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: var(--control-height);
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
+    font: var(--text-button);
+    cursor: pointer;
+    border: 0;
+    background: 0 0;
+    transition:
+      color var(--transition),
+      background-color var(--transition);
+
+    &:hover {
+      background: var(--color-border);
+      color: var(--color-text);
+    }
+
+    &.active {
+      background: var(--color-primary);
+      color: var(--color-primary-text);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--color-primary-focus);
+      outline-offset: 1px;
+    }
+  }
+
+  .icon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  @include laptopWidth {
+    .seasons {
+      &__button {
+        font-size: 0;
+        gap: 0;
+        line-height: 0;
+      }
+    }
+  }
+
+  // @media (max-width: 30rem) {
+  //   grid-template-columns: repeat(4, 1fr);
+
+  //   label {
+  //     flex-direction: column;
+  //     padding-inline: 0.25rem;
+  //     font-size: 0.875rem;
+  //   }
+  // }
+
+  // @media (forced-colors: active) {
+  //   label:has(:checked) {
+  //     outline: 2px solid Highlight;
+  //     outline-offset: -3px;
+  //   }
+  // }
+}

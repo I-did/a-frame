@@ -1,0 +1,19 @@
+<section class="callback section" id="callback" aria-labelledby="callback-title">
+  <load src="src/components/section-heading/section-heading.html" title="Ваш отдых начинается здесь" titleId="callback-title" descr="Оставьте заявку, и мы поможем спланировать ваш отдых" />
+
+  <form class="callback__form" aria-labelledby="callback-title">
+    <!-- До подключения обработчика учебная форма не должна отправлять данные. -->
+    <fieldset class="callback__fields" disabled>
+      <load src="src/components/form-field/name.html" />
+      <load src="src/components/form-field/phone.html" />
+      <load src="src/components/form-field/comment.html" />
+      <load src="src/components/form-field/consent.html" />
+      <load src="src/components/button/button.html" type="submit" variant="primary" label="Отправить" />
+    </fieldset>
+    <p class="callback__status" role="status"></p>
+  </form>
+
+  <svg class="callback__image" viewBox="690 48 660 532" fill="none" aria-hidden="true" focusable="false">
+    <path d="M745.239 552.395L1019.8 74.5547L1294.36 552.395M1019.8 552.395H1225.72L1122.76 372.875L1019.8 193.355L916.839 372.875L813.879 552.395H1019.8ZM916.839 372.875H1019.8M1019.8 193.355V372.875M1122.76 372.875H1019.8M1019.8 552.395V372.875" stroke="currentColor" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+</section>
