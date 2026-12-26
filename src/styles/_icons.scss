@@ -1,0 +1,22 @@
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  background-color: currentColor;
+  mask: center / contain no-repeat;
+  vertical-align: middle;
+  forced-color-adjust: none;
+}
+
+@each $name in logo, cinema, bbq, hot-tub, winter, spring, summer, autumn, chevron-down, arrow, close, email, phone, telegram, vkontakte {
+  .icon--#{$name} {
+    mask-image: url('../icons/#{$name}.svg');
+  }
+}
+
+.icon--logo {
+  width: 40px;
+  height: 36px;
+  color: var(--color-accent);
+}

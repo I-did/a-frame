@@ -1,0 +1,77 @@
+.map {
+  display: flex;
+  flex-flow: column;
+  gap: min(var(--section-gap), 1.5rem);
+  scroll-margin-top: var(--header-height);
+
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: inherit;
+  }
+
+  .section-heading {
+    gap: 16px;
+
+    &__descr {
+      max-width: 24rem;
+      font: var(--text-body);
+      line-height: 1.625;
+      color: var(--neutral-0);
+      text-wrap: balance;
+
+      @media (max-width: 24rem) {
+        min-height: 3lh;
+      }
+    }
+  }
+
+  &__wrapper {
+    position: relative;
+  }
+
+  &__image {
+    width: 100%;
+    aspect-ratio: 1260 / 595;
+    object-fit: cover;
+
+    @media (max-width: 48rem) {
+      aspect-ratio: 1672 / 941;
+    }
+  }
+
+  &__houses {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__house {
+    cursor: pointer;
+    opacity: 0;
+    fill: var(--color-accent);
+    fill-opacity: 0.2;
+    stroke: var(--color-accent);
+    stroke-linejoin: round;
+    stroke-width: 2px;
+    transition: opacity var(--transition);
+
+    polygon {
+      vector-effect: non-scaling-stroke;
+    }
+
+    &:active,
+    &:focus-visible {
+      opacity: 1;
+    }
+
+    @include hover {
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+}

@@ -1,13 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru" data-season="winter">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Пять домов A-Frame в лесу Подмосковья. Посмотрите на дома и территорию в разное время года." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>a-frame</title>
+    <title>A-Frame — загородные дома в Подмосковье</title>
+    <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <load src="src/sections/header/header.html" />
+
+    <main id="main">
+      <load src="src/sections/hero/hero.html" />
+      <load src="src/sections/features/features.html" />
+      <load src="src/sections/houses/houses.html" />
+      <load src="src/sections/map/map.html" />
+      <load src="src/sections/faq/faq.html" />
+      <load src="src/sections/callback/callback.html" />
+    </main>
+
+    <load src="src/sections/footer/footer.html" />
+    <load src="src/components/house-modal/house-modal.html" />
   </body>
 </html>

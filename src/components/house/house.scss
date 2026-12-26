@@ -1,0 +1,50 @@
+.house {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+  transition: box-shadow var(--transition);
+
+  &:has(.house__open:focus-visible) {
+    outline: 1px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+
+  &__image {
+    width: 100%;
+    aspect-ratio: 404 / 228;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  &__content {
+    display: flex;
+    flex-flow: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: var(--card-padding);
+  }
+
+  &__price {
+    font: var(--text-lead);
+  }
+
+  &__open {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  @include hover {
+    &:hover {
+      box-shadow: inset 0 0 0 2px var(--color-accent);
+    }
+  }
+}

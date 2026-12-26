@@ -1,0 +1,25 @@
+.houses {
+  display: flex;
+  flex-flow: column;
+  gap: var(--section-gap);
+  scroll-margin-top: var(--header-height);
+
+  .section-heading {
+    gap: 16px;
+
+    &__descr {
+      max-width: 44rem;
+      font: var(--text-body);
+      line-height: 1.625;
+      color: var(--neutral-0);
+      text-wrap: balance;
+    }
+  }
+
+  &__items {
+    --columns-count: 3;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 24px;
+  }
+}

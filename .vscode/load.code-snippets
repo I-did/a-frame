@@ -1,0 +1,67 @@
+{
+  "Кнопка": {
+    "scope": "html",
+    "prefix": "load-button",
+    "body": "<load src=\"src/components/button/button.html\" type=\"${1|button,submit,reset|}\" variant=\"${2|primary,outline|}\" label=\"${3:Подробнее}\" />$0"
+  },
+  "Ссылка-кнопка": {
+    "scope": "html",
+    "prefix": "load-link",
+    "body": "<load src=\"src/components/button/link.html\" href=\"${1:#map}\" variant=\"${2|outline,primary|}\" label=\"${3:Смотреть карту}\" />$0"
+  },
+  "Логотип": {
+    "scope": "html",
+    "prefix": "load-logo",
+    "body": "<load src=\"src/components/logo/logo.html\" className=\"${1:footer__brand}\" />$0"
+  },
+  "Ссылка на соцсеть": {
+    "scope": "html",
+    "prefix": "load-social-link",
+    "body": "<load src=\"src/components/social-link/social-link.html\" href=\"${1:#}\" icon=\"${2|telegram,vkontakte|}\" label=\"${3|Telegram,ВКонтакте|}\" />$0"
+  },
+  "Контактная ссылка": {
+    "scope": "html",
+    "prefix": "load-action-link",
+    "body": "<load src=\"src/components/action-link/action-link.html\" className=\"${1:footer__tel}\" href=\"${2:tel:+79162459915}\" text=\"${3:+7 (916) 245-99-15}\" />$0"
+  },
+  "Вопрос и ответ": {
+    "scope": "html",
+    "prefix": "load-accordion",
+    "body": "<load src=\"src/components/accordion/accordion.html\" question=\"${1:Вопрос}\" answer=\"${2:Ответ}\" />$0"
+  },
+  "Заголовок секции": {
+    "scope": "html",
+    "prefix": "load-section-heading",
+    "body": "<load src=\"src/components/section-heading/section-heading.html\" title=\"${1:Заголовок}\" descr=\"${2:Описание}\" />$0"
+  },
+  "Преимущество": {
+    "scope": "html",
+    "prefix": "load-feature",
+    "body": "<load src=\"src/components/feature/feature.html\" icon=\"${1|cinema,bbq,hot-tub|}\" title=\"${2:Заголовок}\" descr=\"${3:Описание}\" />$0"
+  },
+  "Карточка дома": {
+    "scope": "html",
+    "prefix": "load-house",
+    "body": "<load src=\"src/components/house/house.html\" number=\"${1|3,4,5,1,2|}\" title=\"${2:Nord}\" guests=\"${3:6}\" price=\"${4:11 000}\" descr=\"${5:Описание дома}\" />$0"
+  },
+  "Карточка удобства": {
+    "scope": "html",
+    "prefix": "load-amenity-card",
+    "body": "<load src=\"src/components/amenity-card/amenity-card.html\" icon=\"${1|cinema,bbq,hot-tub|}\" title=\"${2:Заголовок}\" description=\"${3:Описание}\" />$0"
+  },
+  "Поле формы": {
+    "scope": "html",
+    "prefix": "load-field",
+    "body": "<load src=\"src/components/form-field/${1|name,phone,comment,consent|}.html\" />$0"
+  },
+  "Переключатель сезонов": {
+    "scope": "html",
+    "prefix": "load-seasons",
+    "body": "<load src=\"src/components/season-switcher/season-switcher.html\" />$0"
+  },
+  "Секция": {
+    "scope": "html",
+    "prefix": "load-section",
+    "body": "<load src=\"src/sections/${1|header,hero,features,houses,map,faq,callback,footer|}/$1.html\" />$0"
+  }
+}
