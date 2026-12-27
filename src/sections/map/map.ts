@@ -1,3 +1,4 @@
+import { bindPrepositions } from '../../utils/bind-prepositions';
 import { updatePicture } from '../../utils/update-picture';
 import type { Season } from '../../components/season-switcher/season-switcher';
 
@@ -28,5 +29,8 @@ export function initMapHouses() {
 
 export function updateMap(season: Season) {
   if (image) updatePicture(image, `${import.meta.env.BASE_URL}images/${season}/map.webp`);
-  if (descr) descr.textContent = descriptions[season];
+  if (descr) {
+    const text = descriptions[season];
+    descr.textContent = import.meta.env.PROD ? bindPrepositions(text) : text;
+  }
 }

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <symbol id="background" viewBox="0 0 1 1" preserveAspectRatio="none">
+      <rect width="1" height="1" fill="#1f1f1f"/>
+    </symbol>
+    <symbol id="logo" viewBox="0 0 64 60" preserveAspectRatio="xMidYMid meet">
+      <path d="M4 54.5L32 5.5L60 54.5M16 54.5L32 26.6892L48 54.5M10.6667 42.5811H53.3333"
+        fill="none" stroke="#898989" stroke-linejoin="round" stroke-width="1.66667"/>
+    </symbol>
+  </defs>
+  <use href="#background" width="100%" height="100%"/>
+  <use href="#logo" x="37%" y="37%" width="26%" height="26%"/>
+</svg>

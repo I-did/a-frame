@@ -9,6 +9,7 @@ export class HouseModal extends Modal {
     const picture = source.cloneNode(true) as HTMLPictureElement;
     const image = picture.querySelector('img')!;
     image.removeAttribute('class');
+    image.removeAttribute('data-loading');
     image.loading = 'eager';
     this.element.querySelector('.house-image')?.replaceChildren(picture);
 
