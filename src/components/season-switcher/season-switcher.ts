@@ -53,7 +53,7 @@ export function initSeasonSwitcher({ onChange, onIntent }: SeasonSwitcherOptions
     if (!season) return;
 
     clearTimeout(hoverTimer);
-    hoverTimer = setTimeout(() => onIntent(season), 80);
+    hoverTimer = setTimeout(() => onIntent(season), 0);
   });
 
   group.addEventListener('pointerout', (event) => {

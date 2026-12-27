@@ -1,7 +1,7 @@
 <article class="house" id="house-{=$number}" data-descr="{=$descr}">
   <picture>
     <source media="(max-width: 48rem)" srcset="/images/winter/house-{=$number}-mobile.webp" />
-    <img class="house__image" data-house="{=$number}" src="/images/winter/house-{=$number}.webp" width="404" height="228" loading="lazy" alt="Дом {=$title}" />
+    <img class="house__image" data-house="{=$number}" src="/images/winter/house-{=$number}.webp" width="404" height="228" loading="lazy" fetchpriority="low" alt="Дом {=$title}" />
   </picture>
   <div class="house__content">
     <h3 class="house__title">

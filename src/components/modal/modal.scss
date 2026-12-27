@@ -39,7 +39,7 @@ html:has(.modal:not([hidden])) {
   position: relative;
   opacity: var(--opacity, 0);
   visibility: var(--visibility, hidden);
-  transition: inherit;
+  transition: opacity var(--transition), visibility var(--transition);
   transition-delay: .3s;
 }
 
