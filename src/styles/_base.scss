@@ -13,6 +13,15 @@ html {
   scroll-behavior: smooth;
 }
 
+picture {
+  display: block;
+  background: var(--color-surface) url('/src/icons/image-placeholder.svg') center / 100% 100% no-repeat;
+
+  img[data-loading] {
+    opacity: 0;
+  }
+}
+
 button {
   font: var(--text-button);
   cursor: pointer;
