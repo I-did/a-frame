@@ -9,11 +9,11 @@ export function initHeader() {
     if (!(e.target instanceof HTMLAnchorElement)) return;
     if (!e.target.href.includes('#')) return;
     
-    toggleMenu();
+    if (mobileMenu.classList.contains('active')) toggleMenu();
   });
   
   function toggleMenu() {
-    mobileMenu?.classList.toggle('active');
-    mobileMenuButton?.classList.toggle('active');
+    const expanded = mobileMenu?.classList.toggle('active');
+    mobileMenuButton?.setAttribute('aria-expanded', String(expanded));
   }
 }

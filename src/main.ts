@@ -1,4 +1,5 @@
 import './styles/index';
+import { initAccordion } from './components/accordion/accordion';
 import { initSeasonSwitcher } from './components/season-switcher/season-switcher';
 import { initHeader } from './sections/header/header';
 import { updateHouses } from './sections/houses/houses';
@@ -10,6 +11,7 @@ import { initHouseModal } from './components/house-modal/house-modal';
 import.meta.glob('./sections/*/*.scss', { eager: true });
 
 initHeader();
+initAccordion();
 initActionLinks();
 initHouseModal();
 initMapHouses();

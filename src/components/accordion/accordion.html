@@ -1,7 +1,11 @@
-<details class="accordion">
-  <summary>
+<div class="accordion">
+  <button class="accordion__title" type="button" aria-controls="{=$id}" aria-expanded="true" disabled>
     {=$question}
-    <span class="icon icon--chevron-down" aria-hidden="true"></span>
-  </summary>
-  <p>{=$answer}</p>
-</details>
+    <span class="icon icon--chevron-down accordion__icon" aria-hidden="true"></span>
+  </button>
+  <div class="accordion__content" id="{=$id}">
+    <div class="accordion__inner">
+      <p class="accordion__descr">{=$answer}</p>
+    </div>
+  </div>
+</div>

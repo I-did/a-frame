@@ -7,12 +7,11 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>A-Frame — загородные дома в Подмосковье</title>
     <script>
-      // Выбираем фон до первой отрисовки, чтобы не загружать зимний кадр повторно.
       try {
         const season = localStorage.getItem('a-frame:season');
         if (['spring', 'summer', 'autumn'].includes(season)) document.documentElement.dataset.season = season;
-      } catch {
-        // Если хранилище недоступно, остаётся зимняя тема.
+      } catch (e) {
+        console.warn(e);
       }
     </script>
     <script type="module" src="/src/main.ts"></script>

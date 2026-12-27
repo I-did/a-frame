@@ -3,7 +3,7 @@
     src="src/components/logo/logo.html"
     className="header__logo"
   />
-  <nav class="header__nav" aria-label="Основная навигация">
+  <nav class="header__nav" id="header-nav" aria-label="Основная навигация">
     <a href="#houses" class="header__nav-item">Дома</a>
     <a href="#map" class="header__nav-item">Карта</a>
     <a href="#faq" class="header__nav-item">Вопросы</a>
@@ -14,5 +14,11 @@
     href="tel:+79162459915"
     text="+7 (916) 245-99-15"
   />
-  <button type="button" class="header__burger"></button>
+  <button type="button" class="header__burger" aria-label="Меню" aria-controls="header-nav" aria-expanded="false">
+    <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6H21" />
+      <path d="M3 12H21" />
+      <path d="M3 18H21" />
+    </svg>
+  </button>
 </header>
