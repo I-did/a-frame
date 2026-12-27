@@ -4,8 +4,8 @@
 
 ## Ссылки
 
-- Figma (UI Kit + экраны): https://www.figma.com/design/24fSJyTfdkZbNsCUuuQR3o/A-Frame?node-id=205-1137&t=HNPrpofJroQIOj2r-1
-- Адрес для публикации на GitHub Pages: https://i-did.github.io/a-frame/
+- Figma: https://www.figma.com/design/24fSJyTfdkZbNsCUuuQR3o/A-Frame?node-id=205-1137&t=HNPrpofJroQIOj2r-1
+- Адрес GitHub Pages: https://i-did.github.io/a-frame/
 
 ## Описание проекта
 
@@ -26,82 +26,13 @@
 
 ## Разработка
 
-Проект собран на Vite, HTML, TypeScript и SCSS. Manrope и Golos Text поставляются через npm и загружаются с самого сайта.
+Разработка проекта на Vite, HTML, SCSS, TS.
 
-Главная собрана из восьми секций. На [карте территории](src/sections/map/) можно выбрать сезон и перейти к карточке каждого дома. Вместе с сезоном меняются палитра, фон первого экрана, фотографии домов, панорама и описание карты. Форма работает в учебном режиме без отправки данных. Точные контакты ещё предстоит добавить.
+## Запуск
 
-### Локальный запуск
-
-Понадобятся Node.js 20.19+ в ветке 20.x или 22.12+ и npm.
-
-```sh
+```cmd
+git clone https://github.com/I-did/a-frame.git
+cd a-frame
 npm ci
 npm run dev
 ```
-
-По умолчанию сайт доступен по адресу [localhost:5173/a-frame/](http://localhost:5173/a-frame/). Базовый путь для GitHub Pages задан в [vite.config.ts](vite.config.ts).
-
-| Команда | Назначение |
-| --- | --- |
-| `npm run check` | Запустить Oxlint, проверить форматирование и типы, собрать сайт |
-| `npm run format` | Отформатировать код и конфигурацию проекта, оставив документацию без изменений |
-| `npm run build` | Проверить типы и собрать сайт в `dist/` |
-| `npm run preview` | Просмотреть последнюю сборку локально |
-
-### UI Kit
-
-После `npm run dev` откройте [страницу компонентов](http://localhost:5173/a-frame/ui-kit.html). Она доступна только в режиме разработки. Здесь можно переключать сезоны, проверять состояния кнопок, раскрывать FAQ и вводить текст в поля. Чтобы увидеть ошибку, очистите последнее поле. Примеры не отправляют данные.
-
-Разметку компонентов можно взять из [ui-kit.html](ui-kit.html). Для кнопки с заливкой используйте класс `.button`, для контурной добавьте `.button--outline`. Иконка перед текстом или после него наследует цвет кнопки.
-
-```html
-<button class="button button--outline" type="button">
-  Подробнее
-  <span class="icon icon--arrow" aria-hidden="true"></span>
-</button>
-```
-
-### Структура
-
-- [index.html](index.html) — порядок секций. Плагин `vite-plugin-html-inject` подставляет HTML при разработке и сборке.
-- [src/sections/](src/sections/) — секции страницы. Разметка, стили и логика блока лежат рядом.
-- [src/components/](src/components/) — повторно используемые элементы. Например, [переключатель сезонов](src/components/season-switcher/) используется на главной и в UI Kit.
-- [src/main.ts](src/main.ts) — явные импорты и запуск скриптов главной страницы.
-- [src/styles/main.scss](src/styles/main.scss) — шрифты, [переменные](src/styles/_tokens.scss), сброс стилей, базовые правила, типографика и иконки.
-- [src/styles/index.ts](src/styles/index.ts) — подключение общих стилей и автоматический импорт SCSS компонентов.
-- [src/scripts/seasons.ts](src/scripts/seasons.ts) — проверка и сохранение сезона в `localStorage`.
-- [src/data/houses.ts](src/data/houses.ts) — номера домов и пути к сезонным изображениям.
-- [src/icons/](src/icons/) — логотип и 14 SVG-иконок. Цвет задаётся через `currentColor` в [стилях иконок](src/styles/_icons.scss).
-- [public/images/](public/images/) — в каждой папке сезона лежат `map.webp` и `house-1.webp` … `house-5.webp`.
-- [docs/](docs/) — исследование, стратегия и визуальный дизайн.
-
-### Как добавить секцию
-
-1. Создайте `src/sections/reviews/reviews.html` и `reviews.scss` по примеру [первого экрана](src/sections/hero/).
-2. В нужном месте `index.html` добавьте `<load src="src/sections/reviews/reviews.html" />`. Важны двойные кавычки и закрывающий `/>`. Пути вида `src/…` отсчитываются от корня проекта.
-3. Стили из `src/sections/*/*.scss` и `src/components/*/*.scss` подключаются автоматически через `import.meta.glob`. Для классов используйте БЭМ, например `.reviews__title`. Общие файлы из `src/styles/` подключайте через `@use` в `main.scss`.
-4. Если нужна интерактивность, создайте `reviews.ts`, экспортируйте функцию `initReviews` и подключите её в `src/main.ts`.
-
-```ts
-import { initReviews } from './sections/reviews/reviews';
-
-initReviews();
-```
-
-Компоненты можно вкладывать в секции и передавать им параметры. Например, в [hero.html](src/sections/hero/hero.html) ссылка подключается так.
-
-```html
-<load src="src/components/button/link.html" href="#map" variant="outline" label="Смотреть карту" />
-```
-
-В [шаблоне ссылки](src/components/button/link.html) атрибуты доступны как `{=$href}`, `{=$variant}` и `{=$label}`. Передавайте все параметры шаблона. Для изображений в HTML используйте путь от корня, например `/images/winter/map.webp`, в TypeScript — `import.meta.env.BASE_URL`. Vite учитывает путь публикации `/a-frame/`.
-
-Для новых компонентов используйте CSS-переменные по назначению. Например, `var(--color-accent)` подойдёт для иконки, `var(--color-primary)` для заливки кнопки и `var(--color-primary-text)` для её текста. Значения меняются вместе с сезоном.
-
-## Дорожная карта
-
-- [x] **Часть 1:** [Исследование](docs/01-research.md)
-- [x] **Часть 2:** [Стратегия и вайрфреймы](docs/02-strategy.md)
-- [x] **Часть 3:** [Визуальный дизайн и UI Kit](docs/03-visual.md)
-- [ ] **Часть 4:** Прототип и упаковка
-- [ ] **Разработка:** вёрстка, интерактивность, тестирование и публикация
