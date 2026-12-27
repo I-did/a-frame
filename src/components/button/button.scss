@@ -16,6 +16,8 @@
   transition:
     background-color var(--transition),
     color var(--transition);
+  outline: 1px solid transparent;
+  outline-offset: 2px;
 
   &:hover {
     background-color: var(--color-primary-hover);
@@ -27,7 +29,7 @@
   }
 
   &:focus-visible {
-    outline-offset: 0;
+    outline-color: var(--color-accent);
   }
 
   &:disabled {

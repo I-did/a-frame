@@ -13,23 +13,19 @@
   }
 
   .section-heading {
-    gap: 16px;
-
     &__descr {
-      max-width: 24rem;
-      font: var(--text-body);
-      line-height: 1.625;
-      color: var(--neutral-0);
       text-wrap: balance;
 
-      @media (max-width: 24rem) {
+      @include mobileWidth {
         min-height: 3lh;
       }
     }
   }
 
   &__wrapper {
+    margin-left: calc(var(--content-padding) * -1);
     position: relative;
+    width: calc(2 * var(--content-padding) + 100%);
   }
 
   &__image {
@@ -37,7 +33,7 @@
     aspect-ratio: 1260 / 595;
     object-fit: cover;
 
-    @media (max-width: 48rem) {
+    @include tabletWidth {
       aspect-ratio: 1672 / 941;
     }
   }

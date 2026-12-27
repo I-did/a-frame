@@ -1,3 +1,17 @@
+@each $season in winter, spring, summer, autumn {
+  :root[data-season='#{$season}'] {
+    --hero-image: url('/images/#{$season}/hero.webp');
+
+    @include laptopWidth {
+      --hero-image: url('/images/#{$season}/hero-tablet.webp');
+    }
+
+    @include mobileWidth {
+      --hero-image: url('/images/#{$season}/hero-mobile.webp');
+    }
+  }
+}
+
 .hero {
   display: flex;
   align-items: center;
@@ -7,6 +21,14 @@
     1080px
   );
   background: center / cover var(--hero-image);
+
+  @include laptopWidth {
+    background-image: linear-gradient(90deg, #0009, transparent 95%), var(--hero-image);
+  }
+
+  @include mobileWidth {
+    background-image: linear-gradient(transparent, #0009 45%, #0008 65%, transparent), var(--hero-image);
+  }
 
   &__content {
     display: flex;

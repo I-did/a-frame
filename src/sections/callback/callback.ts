@@ -1,27 +1,5 @@
-function formatPhone(value: string) {
-  const digits = value.replace(/[\s()-]/g, '');
-  const parts = digits.match(/^(?:\+?7|8)?(\d{3})(\d{3})(\d{2})(\d{2})$/);
-  if (!parts) return '';
-
-  return `+7 (${parts[1]}) ${parts[2]}-${parts[3]}-${parts[4]}`;
-}
-
-function validate(input: HTMLInputElement) {
-  const error = input.closest('.field')?.querySelector<HTMLElement>('.field__error');
-  const value = input.type === 'tel' ? formatPhone(input.value) : input.value.trim();
-  const valid = input.validity.valid && value !== '';
-
-  if (error) error.hidden = valid;
-  if (valid) {
-    input.removeAttribute('aria-invalid');
-    input.removeAttribute('aria-describedby');
-  } else {
-    input.setAttribute('aria-invalid', 'true');
-    if (error) input.setAttribute('aria-describedby', error.id);
-  }
-
-  return valid;
-}
+import { initPhoneMask, normalizePhone } from './phone-mask';
+import { validate } from './validation';
 
 export function initCallback() {
   const form = document.querySelector<HTMLFormElement>('.callback__form');
@@ -32,10 +10,7 @@ export function initCallback() {
   const phone = fields.querySelector<HTMLInputElement>('input[type="tel"]');
   const required = fields.querySelectorAll<HTMLInputElement>('input[required]');
 
-  // Форматируем готовый номер, чтобы не смещать курсор во время ввода.
-  phone?.addEventListener('blur', () => {
-    phone.value = formatPhone(phone.value) || phone.value;
-  });
+  if (phone) initPhoneMask(phone);
 
   form.addEventListener('input', (event) => {
     status.textContent = '';
@@ -43,18 +18,29 @@ export function initCallback() {
     if (input instanceof HTMLInputElement && input.hasAttribute('aria-invalid')) validate(input);
   });
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
+
+    if (phone) normalizePhone(phone);
+
     const [firstError] = Array.from(required).filter((input) => !validate(input));
+
     if (firstError) {
       firstError.focus({ preventScroll: true });
       firstError.closest('.field')?.scrollIntoView({ block: 'nearest' });
       return;
     }
 
+    form.classList.add('loading');
+    form.setAttribute('inert', '');
+
+    await new Promise(resolve => setTimeout(resolve, 2000));
+
     form.reset();
-    status.textContent = 'Форма заполнена верно. Это демонстрация, заявка не отправлена.';
+    status.textContent = 'Ваша заявка успешно отправлена';
     status.scrollIntoView({ block: 'nearest' });
+    form.classList.remove('loading');
+    form.removeAttribute('inert');
   });
 
   form.noValidate = true;

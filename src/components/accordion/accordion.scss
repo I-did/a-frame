@@ -4,18 +4,27 @@
   background: var(--color-surface);
   transition: background-color var(--transition);
 
-  summary {
+  &__title {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width: 100%;
     min-height: 3.625rem;
     padding: 1rem var(--card-padding);
     gap: 1rem;
     scroll-margin-top: calc(var(--header-height) + 1rem);
-    list-style: none;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    text-align: left;
     cursor: pointer;
 
-    &::-webkit-details-marker {
+    &:disabled {
+      cursor: default;
+      opacity: 1;
+    }
+
+    &:disabled .accordion__icon {
       display: none;
     }
 
@@ -25,32 +34,53 @@
   }
 
   @include hover {
-    &:has(summary:hover) {
+    &:has(.accordion__title:hover) {
       background: var(--color-border);
     }
   }
 
-  &:has(summary:active),
-  &:has(summary:focus-visible) {
+  &:has(.accordion__title:active),
+  &:has(.accordion__title:focus-visible) {
     background: var(--color-surface);
   }
 
-  &:has(summary:focus-visible) {
+  &:has(.accordion__title:focus-visible) {
     border-color: var(--color-faq-focus);
   }
 
-  .icon {
+  &__icon {
+    flex: none;
     width: 1.2rem;
     height: 1.2rem;
     color: var(--color-accent);
     transition: transform var(--transition);
   }
 
-  &[open] .icon {
+  &__title[aria-expanded='true'] &__icon {
     transform: rotate(180deg);
   }
 
-  p {
+  &__content {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows var(--transition),
+      opacity var(--transition),
+      visibility var(--transition);
+  }
+
+  &__title[aria-expanded='false'] + &__content {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  &__inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  &__descr {
     padding: 0 var(--card-padding) var(--card-padding);
   }
 }
