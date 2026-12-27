@@ -4,8 +4,10 @@
     <load src="src/components/season-switcher/season-switcher.html" />
   </div>
   <div class="map__wrapper">
-    <img class="map__image" src="/images/winter/map.webp" width="1672" height="941" loading="lazy" alt="Пять домов вокруг площадки с качелями и костровой чашей" />
-    <!-- Координаты домов заданы в пикселях исходной панорамы. -->
+    <picture>
+      <source media="(max-width: 48rem)" srcset="/images/winter/map-mobile.webp" />
+      <img class="map__image" src="/images/winter/map.webp" width="1672" height="941" loading="lazy" alt="Пять домов вокруг площадки с качелями и костровой чашей" />
+    </picture>
     <svg class="map__houses" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Выбор дома">
       <g class="map__house" data-house="3" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="house-modal">
         <title>Дом Nord</title>

@@ -59,7 +59,6 @@
 
 :root,
 [data-season='winter'] {
-  --hero-image: url('/images/hero-winter.jpg');
   --color-accent: #cad5e3;
   --color-primary: #cad5e3;
   --color-primary-hover: #b4c1cf;
@@ -69,7 +68,6 @@
 }
 
 [data-season='spring'] {
-  --hero-image: url('/images/hero-spring.jpg');
   --color-accent: #a6bd90;
   --color-primary: #8fa876;
   --color-primary-hover: #7e9a64;
@@ -79,7 +77,6 @@
 }
 
 [data-season='summer'] {
-  --hero-image: url('/images/hero-summer.jpg');
   --color-accent: #f0d88f;
   --color-primary: #e3c36d;
   --color-primary-hover: #ceac54;
@@ -89,7 +86,6 @@
 }
 
 [data-season='autumn'] {
-  --hero-image: url('/images/hero-autumn.jpg');
   --color-accent: #e0b597;
   --color-primary: #77513c;
   --color-primary-hover: #5c3d2c;

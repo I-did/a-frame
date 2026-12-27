@@ -1,3 +1,4 @@
+import { updatePicture } from '../../utils/update-picture';
 import { houseImage, type HouseId } from '../../data/houses';
 import type { Season } from '../../components/season-switcher/season-switcher';
 
@@ -6,6 +7,6 @@ export function updateHouses(season: Season) {
 
   for (const image of images) {
     const id = Number(image.dataset.house) as HouseId;
-    image.src = houseImage(id, season);
+    updatePicture(image, houseImage(id, season));
   }
 }

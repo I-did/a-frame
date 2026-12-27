@@ -1,3 +1,4 @@
+import { updatePicture } from '../../utils/update-picture';
 import type { Season } from '../../components/season-switcher/season-switcher';
 
 const image = document.querySelector<HTMLImageElement>('.map__image');
@@ -26,6 +27,6 @@ export function initMapHouses() {
 }
 
 export function updateMap(season: Season) {
-  if (image) image.src = `${import.meta.env.BASE_URL}images/${season}/map.webp`;
+  if (image) updatePicture(image, `${import.meta.env.BASE_URL}images/${season}/map.webp`);
   if (descr) descr.textContent = descriptions[season];
 }

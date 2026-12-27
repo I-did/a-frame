@@ -3,13 +3,14 @@ import { Modal } from '../modal/modal';
 export class HouseModal extends Modal {
   openFor(house: HTMLElement) {
     // В карточке уже стоит фотография выбранного сезона.
-    const source = house.querySelector<HTMLImageElement>('.house__image');
+    const source = house.querySelector('picture');
     if (!source) return;
 
-    const image = new Image();
-    image.src = source.src;
-    image.alt = source.alt;
-    this.element.querySelector('.house-image')?.replaceChildren(image);
+    const picture = source.cloneNode(true) as HTMLPictureElement;
+    const image = picture.querySelector('img')!;
+    image.removeAttribute('class');
+    image.loading = 'eager';
+    this.element.querySelector('.house-image')?.replaceChildren(picture);
 
     for (const field of ['title', 'guests', 'price']) {
       const value = house.querySelector(`.house__${field}`);
